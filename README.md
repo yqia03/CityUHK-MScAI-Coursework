@@ -1,6 +1,8 @@
-# CityUHK · AI Coursework
+# CityUHK MScAI · AI coursework
 
-Selected work from five AI courses at City University of Hong Kong. Each course has its own repository and online handbook.
+Personal coursework by UWay from five AI courses at City University of Hong Kong. Each course has its own repository and Chinese handbook.
+
+[English portfolio](https://yqia03.github.io/CityUHK-MScAI-Coursework/) · [中文总览](https://yqia03.github.io/CityUHK-MScAI-Coursework/zh.html)
 
 | Course | Key topics | Selected work | Resources |
 | --- | --- | --- | --- |
@@ -11,3 +13,5 @@ Selected work from five AI courses at City University of Hong Kong. Each course 
 | **CS6480**<br>AI Oracles for Multiagent Economic Systems | Game theory, resource allocation, decision rules | [Python scheduling demo comparing two rules under a time constraint](https://github.com/yqia03/AI-Oracles-for-Multiagent-Eco-Systems-cs6480-learning-notes/tree/main/Project/practice/dispatch-review-lab) | [Repo](https://github.com/yqia03/AI-Oracles-for-Multiagent-Eco-Systems-cs6480-learning-notes) · [Pages](https://yqia03.github.io/AI-Oracles-for-Multiagent-Eco-Systems-cs6480-learning-notes/) |
 
 The Python demos use synthetic examples. The Seaquest page credits the team. These are personal study resources.
+
+[Maintenance guide · 平台维护说明](platform/README.md) covers adding lectures, adapting the templates and checking links before publication.

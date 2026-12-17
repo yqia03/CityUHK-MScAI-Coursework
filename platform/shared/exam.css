@@ -1,0 +1,61 @@
+/* Keep the self-contained review's original view router, shortcuts and embedded fonts. */
+:root {--font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;--read:46rem;--max:1160px;--review-panel:#fff;--reverse:#fff;--rule:#d1dfd4}
+:root[data-theme="dark"] {
+ color-scheme:dark;--bg:#132022;--paper:#192a2d;--review-panel:#192a2d;--ink:#edf4ef;--sub:#c2d4cf;
+ --dim:#b8cbc6;--muted:#afc2be;--line:#405a58;--accent:#82dbbd;--deep:#94e4c9;--rule:#48605c;
+ --warm:#462e25;--gold:#ffc18d;--tint:#1b4039;--soft:#203336;--danger:#ffa884;--reverse:#102523
+}
+.exam-bridge {position:relative;z-index:25}
+.exam-bridge .site-header {position:relative}
+.exam-bridge .ico {fill:none;stroke:currentColor}
+.exam-bridge .global-inner a,.exam-bridge .tools button {text-decoration:none}
+.exam-bridge button {border:0;background:none}
+.exam-bridge .wrap {width:min(1160px,100% - 2 * var(--gutter));margin-inline:auto}
+.exam-bridge .course-menu,.exam-bridge .course-menu summary {margin:0}
+.exam-bridge .site-header {border-bottom:1px solid var(--line)}
+.exam-bridge .global-bar {border-bottom:1px solid var(--line)}
+[data-choice=system] .exam-bridge #site-theme .ico-auto,
+[data-choice=dark] .exam-bridge #site-theme .ico-moon,
+[data-choice=light] .exam-bridge #site-theme .ico-sun {display:inline-block}
+.exam-bridge .theme-picker select {height:100%}
+:root {--nav:112px}
+#mast .headerin {display:flex;height:46px;gap:8px}
+#mast .brand,#contentsOpen,#searchOpen,#mast .tab-short {display:none}
+#mast .mainnav {justify-content:space-between}
+#mast .review-tools {gap:0}
+#mast .mainnav a {font-family:var(--font);font-size:13px}
+[data-theme=dark] :is(.lab-output svg,.reader .figure-scroll svg,.auction svg:not(.ico),.lab-comp svg:not(.ico)) {background:#f4f7f5;border-radius:6px;color:#18352f}
+[data-theme=dark] :is(dialog,textarea,input) {color:var(--ink);background:var(--paper)}
+[data-theme=dark] .btn.primary {color:var(--reverse)}
+[data-theme=dark] .wording {background:var(--soft)}
+[data-theme=dark] .wording :is(summary,p:last-child) {color:var(--accent)}
+[data-theme=dark] .wording mark {background:var(--warm);color:var(--gold)}
+[data-theme=dark] .markbar .text {background:var(--review-panel);border-color:var(--line)}
+[data-theme=dark] .markbar .text:hover {background:var(--tint)}
+@media(max-width:1150px){.exam-bridge .network a b,.exam-bridge .local-links .repo-nav {display:none}}
+@media(max-width:1000px){.exam-bridge .course-lockup span,.exam-bridge kbd {display:none}.exam-bridge .global-inner {gap:15px}}
+@media(max-width:900px){
+ :root {--nav:102px}
+ .exam-bridge .network,.exam-bridge .local-links,.exam-bridge .tools kbd {display:none}
+ .exam-bridge .course-menu {display:block}
+ .exam-bridge .study-overview {margin-left:auto}
+ .exam-bridge .tools button {padding-inline:6px;gap:4px}
+ .exam-bridge .theme-tool {padding-left:0;margin-left:0;border:0}
+ .exam-bridge .bar-inner {gap:6px;height:54px}
+ .exam-bridge .tools {gap:0}
+}
+@media(max-width:650px){#mast .mainnav {flex:1}}
+@media(max-width:500px){
+ #mast .mainnav .tab-full {display:none}
+ #mast .mainnav .tab-short {display:inline}
+ #mast .mainnav a {font-size:12px}
+ .exam-bridge .global-inner,.exam-bridge .tools {font-size:12px}
+ .exam-bridge .global-inner {gap:8px}
+ .exam-bridge .study-brand {font-size:13px;gap:4px}
+ .exam-bridge .course-lockup b {font-size:15px}
+ .exam-bridge #site-theme span {display:none}
+ .exam-bridge .tools .ico {width:16px}
+ .exam-bridge .tools button {padding-inline:4px}
+ .exam-bridge #site-theme {padding-inline:8px}
+}
+@media print{.exam-bridge {display:none}:root[data-theme] {--nav:0px;color-scheme:light;--bg:white;--ink:black;--sub:#222;--muted:#333;--accent:#123c30;--paper:white;--review-panel:white;--soft:white;--tint:#f5f5f5}}
