@@ -1,7 +1,5 @@
 # CityUHK · AI Coursework
 
-[**Explore the portfolio**](https://yqia03.github.io/CityUHK-AI-Coursework/) · [中文浏览](https://yqia03.github.io/CityUHK-AI-Coursework/zh.html) · [GitHub profile](https://github.com/yqia03)
-
 Selected work from five AI courses at City University of Hong Kong. Each course has its own repository and online handbook.
 
 | Course | Key topics | Selected work | Resources |
