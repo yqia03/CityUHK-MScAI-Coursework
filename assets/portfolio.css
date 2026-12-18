@@ -1,0 +1,106 @@
+/* Only the portfolio loads this stylesheet. Theme tokens come from study.css. */
+.portfolio .overview-intro {grid-template-columns:1.14fr 1fr;gap:clamp(24px,5vw,70px);padding-block:clamp(36px,4.5vw,62px);border:0}
+html[lang] .portfolio .overview-intro h1 {font-size:clamp(42px,5.1vw,72px);line-height:1.07;margin:14px 0 16px}
+.portfolio .case-bio {max-width:54ch;font-size:17px;line-height:1.7;color:var(--muted)}
+.case-index {border-top:1px solid var(--rule-strong)}
+.case-index a {display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:0 12px;border-bottom:1px solid var(--line);padding:12px 0;color:var(--ink)}
+.case-index span,.case-eyebrow span {font:500 13px/1.5 var(--font-mono);color:var(--accent);letter-spacing:.035em}
+.case-index small {color:var(--muted);font-size:13px;grid-column:2}
+.case-index .ico {grid-column:3;grid-row:1/3;color:var(--accent)}
+.case-index a:hover strong,.case-files a:hover,.case-heading a:hover,.case-jump a:hover {text-decoration:underline}
+.case-jump,.case-heading,.case-files,.case-eyebrow,.plot-controls,.plot-controls [role=group] {display:flex;align-items:center;flex-wrap:wrap}
+.case-jump {gap:14px 24px;margin-top:22px;font-size:15px;font-weight:600}
+.case-jump a {display:inline-flex;align-items:center;gap:10px;min-height:42px}
+.case-jump a:first-child {background:var(--accent);color:var(--on-accent);padding:8px 16px;border-radius:6px}
+.case-heading {justify-content:space-between;gap:6px 16px;padding-block:17px;border-block:1px solid var(--rule-strong)}
+.case-heading h2 {font-size:23px;letter-spacing:-.025em}
+.case-heading a,.case-files a {display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:14px;font-weight:550}
+.case-study {display:grid;grid-template-columns:1.07fr 1fr;align-items:start;gap:clamp(30px,5vw,72px);padding:clamp(32px,4vw,54px) 0;border-bottom:1px solid var(--line)}
+.case-eyebrow {gap:8px 12px;color:var(--accent);font-weight:650;font-size:14px}
+.case-eyebrow em {font-style:normal;color:var(--muted);font-size:13px;font-weight:500}
+.case-eyebrow em:before {content:"/";margin-right:12px}
+.case-copy h3 {margin:11px 0 14px;font-size:clamp(24px,2.15vw,32px);line-height:1.25;letter-spacing:-.03em}
+.case-lead {font-size:17px;line-height:1.68}
+.portfolio .case-role,.case-method p {color:var(--muted);font-size:15px;line-height:1.75;margin-top:12px}
+.case-role strong {color:var(--ink)}
+.case-method {margin-top:11px}
+.case-method summary {color:var(--accent);font-size:15px;line-height:2.4;font-weight:600}
+.case-method .case-source {font-size:14px;border-left:2px solid var(--rule-strong);padding-left:13px}
+.case-files {gap:2px 20px}
+.portfolio .case-kit {font:13px/1.6 var(--font-mono);color:var(--muted);margin:14px 0 4px;overflow-wrap:anywhere}
+.result-plot {--identify:104px;--values:6ch;--plot-gap:12px;--inset:clamp(14px,2vw,27px);padding:var(--inset);border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.plot-controls {gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px}
+.plot-controls [role=group] {gap:4px}
+.plot-controls button {min-height:36px;padding:4px 10px;font-size:14px;color:var(--muted);font-weight:550;line-height:1.35;border-radius:6px}
+.plot-controls button:hover {color:var(--accent);background:var(--panel)}
+.plot-controls button[aria-pressed=true] {color:var(--on-accent);background:var(--accent)}
+.plot-controls .plot-replay {margin-left:auto;min-width:36px;padding:2px}
+.plot-controls .plot-replay .ico {height:18px;width:18px}
+.plot-panel p {font-size:14px;margin:14px 0 10px;font-weight:600}
+.plot-panel dl {margin:0}
+.result-row {display:grid;align-items:center;grid-template-columns:var(--identify) 1fr;gap:var(--plot-gap);min-height:38px;font-size:14px}
+.result-row dt {color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.result-row dd {display:grid;grid-template-columns:1fr var(--values);align-items:center;gap:var(--plot-gap);margin:0;font:14px/1.4 var(--font-mono);text-align:right}
+.result-row .result-track {height:13px;background:var(--panel);display:block;border-radius:2px}
+.result-track i {display:block;height:100%;width:var(--amount);background:var(--accent);border-radius:2px;transform-origin:left}
+.result-row:first-child i {background:var(--rust)}
+.result-row:nth-child(3):last-child i {background:var(--accent)}
+.result-row:nth-child(2):nth-last-child(2) i {background:var(--muted)}
+.plot-range {margin-left:calc(var(--identify) + var(--plot-gap));margin-right:calc(14px * .602 * 6 + var(--plot-gap));display:flex;justify-content:space-between;color:var(--muted);font:12px/1.65 var(--font-mono);border-top:1px solid var(--line);padding-top:3px}
+#kernel-regression .result-plot {--values:8ch}
+#kernel-regression .plot-range {margin-right:calc(14px * .602 * 8 + var(--plot-gap))}
+@media (prefers-reduced-motion:no-preference) {
+  .plot-panel.show-bars i {animation:reveal-value .48s cubic-bezier(.2,.68,.25,1) var(--delay) both}
+  @keyframes reveal-value {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+}
+@media (prefers-reduced-motion:reduce) {.plot-controls .plot-replay {display:none}}
+@media (max-width:1010px) {
+  .result-plot {--identify:84px;--plot-gap:9px;--inset:16px}
+  .plot-controls button {font-size:13px;padding-inline:8px}
+}
+@media (max-width:780px) {
+  .portfolio .overview-intro,.case-study {grid-template-columns:minmax(0,1fr);gap:22px}
+  .portfolio .case-bio {max-width:65ch;font-size:16px}
+  .case-index a {display:flex;gap:12px;flex-wrap:wrap;padding:10px 0}
+  .case-index small {margin-left:auto}
+  .case-index .ico {flex:none}
+  .case-lead {font-size:16px}
+  .case-study {padding-block:30px}
+  .portfolio .case-kit {font-size:12px}
+  .plot-controls button {min-height:40px}
+  .case-files a,.case-method summary {min-height:41px}
+  .result-plot {--identify:102px}
+}
+@media (max-width:535px) {
+  .portfolio .overview-intro {padding-block:28px}
+  html[lang] .portfolio .overview-intro h1 {font-size:clamp(35px,10vw,49px);letter-spacing:-.04em}
+  .case-index small {display:none}
+  .case-index .ico {margin-left:auto}
+  .case-index a {font-size:15px}
+  .case-heading {padding-block:12px;gap:2px}
+  .case-heading h2 {font-size:21px}
+  .case-jump {gap:10px 16px;margin-top:16px}
+  .case-jump a {font-size:14px}
+  .plot-controls {gap:6px;align-items:flex-start}
+  .plot-controls [role=group] {gap:2px;flex:1}
+  .plot-controls button {padding-inline:7px}
+  .result-plot {--inset:13px;--identify:76px;--plot-gap:7px}
+  .result-row {min-height:44px}
+  .result-row dt {font-size:13px}
+  .case-files {gap:2px 15px}
+}
+@media (max-width:365px) {
+  .result-plot {--identify:61px;--plot-gap:6px}
+  .plot-controls button {padding-inline:5px}
+  .case-eyebrow {gap:5px 9px}
+  .case-eyebrow em:before {margin-right:9px}
+}
+@media print {
+  .case-index,.case-jump,.plot-controls,.case-heading a,.case-method summary {display:none}
+  .case-study {display:block;break-before:page;padding-block:12px;break-inside:auto}
+  .case-copy,.case-evidence,.plot-panel {break-inside:avoid}
+  .case-evidence {margin-top:1em}
+  .case-study .result-track i {background:#555;print-color-adjust:exact}
+  .case-study .result-row {min-height:25px}
+  .result-plot {padding:8px}
+}

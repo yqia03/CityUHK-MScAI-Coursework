@@ -9,7 +9,7 @@ HERE=Path(__file__).resolve().parent
 SHARED=HERE/'shared'
 sys.path.insert(0,str(SHARED))
 from ui import Page, CATALOG,COURSES,GIT,ORIGIN,VERSION,adapter,favicon
-from render import hub
+from portfolio import hub, notes, CASES, BASE
 from visual import visual
 from static_pages import compile_static, public_search
 from exam import compile_review
@@ -18,7 +18,7 @@ from validate import validate_catalog
 LIBRARY=['ui.py','render.py','figures.py','visual.py','resources.py']
 
 
-def directory():
+def directory(*, include_projects=False):
     result=[]
     for key,c in COURSES.items():
         context=key.upper()+' · '+c['short']
@@ -37,7 +37,13 @@ def directory():
         for group in c.get('groups',{}).values():
             for name,path,description in group:
                 add(name,path,description)
-    return 'window.STUDY_DIRECTORY = '+json.dumps(result,ensure_ascii=False,separators=(',',':'))+';\n'
+    if include_projects:
+        for name, case in CASES.items():
+            result.append(dict(context='Portfolio · 作品集 · '+case['course'].upper(),
+                               title=' · '.join(case['label']),
+                               text=' · '.join([case['tools'], *case['short'], *case['title']]),
+                               href=BASE+'#'+name))
+    return 'window.STUDY_DIRECTORY = ' +json.dumps(result,ensure_ascii=False,separators=(',',':'))+';\n'
 
 
 def catalog_for(key):
@@ -54,12 +60,14 @@ def outputs(root,key):
     files={web/'theme.js':(SHARED/'theme.js').read_text(),
            web/('cityu-unified.css' if static else 'study.css'):(SHARED/'study.css').read_text(),
            web/('cityu-unified.js' if static else 'app.js'):(SHARED/'study.js').read_text(),
-           web/'directory.js':directory()}
+           web/'directory.js':directory(include_projects=(key=='hub'))}
     if static or key=='hub':
         files[web/'favicon.svg']=favicon()
     if key=='hub':
         files[root/'index.html']=hub('en')
         files[root/'zh.html']=hub('zh')
+        for relative, content in notes():
+            files[root/relative] = content
     else:
         library=root/'scripts/study'
         for file in LIBRARY+(['static_pages.py'] if static else []):

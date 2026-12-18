@@ -9,7 +9,8 @@ import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from sync import CATALOG, COURSES, directory, outputs
-from render import hub, render
+from render import render
+from portfolio import hub, notes, CASES
 from static_pages import compile_static
 from ui import Page, canonical
 from validate import validate_catalog
@@ -90,6 +91,23 @@ class PlatformTests(TestCase):
         items=json.loads(directory().split('=',1)[1].strip().removesuffix(';'))
         self.assertTrue(all(set(row)=={'title','text','context','href'} for row in items))
         self.assertTrue(all(row['href'].startswith('https://') for row in items))
+
+    def test_project_index_and_aggregate_evidence(self):
+        records=json.loads(directory(include_projects=True).split('=',1)[1].strip().removesuffix(';'))
+        targets={row['href'].split('#')[-1] for row in records if row['context'].startswith('Portfolio')}
+        self.assertEqual(targets,set(CASES))
+        generated=dict(notes())
+        self.assertEqual(len(generated),2*len(CASES))
+        for language,filename in [('en','README.md'),('zh','README.zh-CN.md')]:
+            page=hub(language)
+            for case_id,case in CASES.items():
+                self.assertIn(f'id="{case_id}"',page)
+                document=generated[Path('work',case_id,filename)]
+                self.assertIn('(results.csv)',document)
+                self.assertIn(CASES[case_id]['role'][0 if language=='en' else 1],document)
+                for field,*_ in case['charts']:
+                    self.assertIn(f'aria-controls="{case_id}-{field}"',page)
+                    self.assertEqual(page.count(f'id="{case_id}-{field}"'),1)
 
     def test_reading_paths_and_overview(self):
         for key,course in COURSES.items():
