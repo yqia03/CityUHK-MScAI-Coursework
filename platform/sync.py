@@ -8,7 +8,7 @@ import sys
 HERE=Path(__file__).resolve().parent
 SHARED=HERE/'shared'
 sys.path.insert(0,str(SHARED))
-from ui import CATALOG,COURSES,GIT,ORIGIN,VERSION,adapter,favicon
+from ui import Page, CATALOG,COURSES,GIT,ORIGIN,VERSION,adapter,favicon
 from render import hub
 from visual import visual
 from static_pages import compile_static, public_search
@@ -65,6 +65,10 @@ def outputs(root,key):
         for file in LIBRARY+(['static_pages.py'] if static else []):
             files[library/file]=(SHARED/file).read_text()
         files[library/'catalog.json']=catalog_for(key)
+        if key=='cs5486':
+            # The single-file book has its own stylesheet and can be rebuilt without the hub.
+            link=Page(key).support_link()
+            files[library/'support.mjs']='export const supportLink = '+json.dumps(link,ensure_ascii=False)+';\n'
         if COURSES[key].get('story'):
             files[web/'visual.js']=(SHARED/'visual.js').read_text()
             if static:

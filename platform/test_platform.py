@@ -27,6 +27,16 @@ def fixture(code):
 
 
 class PlatformTests(TestCase):
+    def test_footer_supports_the_current_repository(self):
+        for key in ['hub', *COURSES]:
+            for lang in ['zh', 'en']:
+                page=Page(key, 'nested/index.html', lang)
+                footer=page.footer()
+                slug=CATALOG['hub'] if key=='hub' else COURSES[key]['slug']
+                self.assertEqual(footer.count('class="repo-support"'),1)
+                self.assertIn(f'class="repo-support" href="https://github.com/{CATALOG["owner"]}/{slug}"',footer)
+                self.assertIn('star the repository' if lang=='en' else 'Star 支持作者',footer)
+
     def test_catalog(self):
         validate_catalog(CATALOG)
 

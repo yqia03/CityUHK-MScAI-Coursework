@@ -56,6 +56,8 @@ def compile_review(path):
         raise ValueError('Expected an offline document')
     source=source.replace('<html lang="en">','<html lang="en" data-course="cs6480">')
     source=replace(source,'style','</head>',meta)
+    source=replace(source,'support','<footer class="frame foot">',
+                   f'<div class="frame exam-support">{page.support_link()}</div>')
     source=replace(source,'header','<header class="headerbar" id="mast">',f'<div class="study exam-bridge">{network}</div>')
     source=replace(source,'controls','<div class="frame headerin">',block)
     for tab,long,short in [('study','Study guide','Guide'),('v3','v3 walkthrough','v3 paper'),('mock','Timed mock','Mock'),('quick','Quick sheet','Quick')]:

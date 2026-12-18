@@ -1,3 +1,7 @@
+.exam-support .repo-support {text-wrap:balance;display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--accent);font:600 14px/1.65 var(--font)}
+.exam-support .ico-star {flex:none}
+.exam-support a:hover .ico-star {fill:currentColor}
+@media print {.exam-support {display:none}}
 /* Keep the self-contained review's original view router, shortcuts and embedded fonts. */
 :root {--font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;--read:46rem;--max:1160px;--review-panel:#fff;--reverse:#fff;--rule:#d1dfd4}
 :root[data-theme="dark"] {
